@@ -3,400 +3,377 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El 1 de Julio lo cambia todo · AbogadoCripto</title>
+<title>MiCA Entra en Vigor · AbogadoCripto</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #080f1f; font-family: 'Inter', -apple-system, sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
-  #topbar { background: #0d1117; border-bottom: 1px solid #1e2a40; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-  #topbar .brand { color: #5b8dd9; font-weight: 700; font-size: 14px; }
-  #topbar .counter { color: #4a6fa5; font-size: 13px; }
-  #stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
-  #slide { width: 100%; max-width: 1200px; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; box-shadow: 0 0 80px rgba(91,141,217,0.2); border: 1px solid rgba(91,141,217,0.25); position: relative; }
-  .slide { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
-  .slide.active { display: flex; }
-  #controls { background: #0d1117; border-top: 1px solid #1e2a40; padding: 10px 20px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-shrink: 0; }
-  .btn { padding: 7px 20px; border-radius: 8px; border: 1px solid #2a3a54; background: #1e2a40; color: #8ba8d4; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.15s; }
-  .btn:hover { background: #2a3a54; color: #fff; }
-  .btn.primary { background: #5b8dd9; border-color: #5b8dd9; color: #fff; }
-  .btn.primary:hover { background: #4a7bc8; }
-  .btn:disabled { background: #1a2236; color: #2a3a54; border-color: #1a2236; cursor: not-allowed; }
-  .dots { display: flex; gap: 5px; }
-  .dot { width: 8px; height: 8px; border-radius: 4px; background: #1e2a40; border: 1px solid rgba(91,141,217,0.3); cursor: pointer; transition: all 0.2s; }
-  .dot.active { width: 22px; background: #5b8dd9; }
-  #thumbnails { background: #080f1f; padding: 8px 16px 12px; display: flex; gap: 7px; overflow-x: auto; justify-content: center; flex-shrink: 0; }
-  .thumb { flex-shrink: 0; cursor: pointer; text-align: center; }
-  .thumb-box { width: 60px; height: 34px; border-radius: 4px; background: #0d1b3e; border: 2px solid #1e2a40; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s; }
-  .thumb-box.active { border-color: #5b8dd9; }
-  .thumb-label { color: #2a3a54; font-size: 8px; margin-top: 2px; max-width: 60px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .thumb-label.active { color: #5b8dd9; }
-  .thumb-num { color: #2a3a54; font-size: 11px; font-weight: 700; }
-  .thumb-num.active { color: #5b8dd9; }
-
-  /* SLIDE BASE STYLES */
-  .s-base { flex-direction: column; justify-content: center; align-items: center; padding: 40px; position: relative; overflow: hidden; }
-  .s-left { align-items: flex-start !important; }
-  .tag { font-size: 12px; letter-spacing: 3px; font-weight: 600; text-transform: uppercase; margin-bottom: 14px; }
-  .h1 { font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; }
-  .h2 { font-size: clamp(22px, 3vw, 38px); font-weight: 900; color: #fff; line-height: 1.2; }
-  .accent { color: #5b8dd9; }
-  .red { color: #ef4444; }
-  .yellow { color: #eab308; }
-  .green { color: #22c55e; }
-  .divider { width: 60px; height: 3px; background: #5b8dd9; margin: 18px auto; border-radius: 2px; }
-  .card { background: rgba(91,141,217,0.08); border: 1px solid rgba(91,141,217,0.2); border-radius: 10px; padding: 13px 18px; }
-  .card-red { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); border-radius: 10px; padding: 13px 18px; }
-  .card-yellow { background: rgba(234,179,8,0.06); border: 1px solid rgba(234,179,8,0.2); border-radius: 10px; padding: 13px 18px; }
-  .sub { color: #8ba8d4; font-size: 14px; line-height: 1.6; margin-top: 4px; }
-  .white { color: #fff; }
-  .glow-blue { position: absolute; background: radial-gradient(circle, rgba(91,141,217,0.15) 0%, transparent 70%); pointer-events: none; }
-  .glow-red { position: absolute; background: radial-gradient(circle, rgba(239,68,68,0.08) 0%, transparent 70%); pointer-events: none; }
-
-  /* KEYBOARD HINT */
-  #hint { position: fixed; bottom: 8px; right: 12px; color: #1e2a40; font-size: 10px; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#080f1f; font-family:'Inter',-apple-system,sans-serif; overflow:hidden; height:100vh; display:flex; flex-direction:column; }
+#topbar { background:#0d1117; border-bottom:1px solid #1e2a40; padding:8px 20px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+#topbar .brand { color:#5b8dd9; font-weight:700; font-size:14px; }
+#topbar .counter { color:#4a6fa5; font-size:13px; }
+#stage { flex:1; display:flex; align-items:center; justify-content:center; padding:14px; min-height:0; }
+#slide { width:100%; max-width:1200px; aspect-ratio:16/9; border-radius:14px; overflow:hidden; box-shadow:0 0 80px rgba(91,141,217,0.2); border:1px solid rgba(91,141,217,0.25); position:relative; }
+.slide { display:none; width:100%; height:100%; position:absolute; top:0; left:0; flex-direction:column; justify-content:center; align-items:center; padding:40px; overflow:hidden; }
+.slide.active { display:flex; }
+#controls { background:#0d1117; border-top:1px solid #1e2a40; padding:10px 20px; display:flex; align-items:center; justify-content:center; gap:14px; flex-shrink:0; }
+.btn { padding:7px 20px; border-radius:8px; border:1px solid #2a3a54; background:#1e2a40; color:#8ba8d4; font-weight:600; font-size:13px; cursor:pointer; }
+.btn:hover { background:#2a3a54; color:#fff; }
+.btn.primary { background:#5b8dd9; border-color:#5b8dd9; color:#fff; }
+.btn:disabled { background:#1a2236; color:#2a3a54; border-color:#1a2236; cursor:not-allowed; }
+.dots { display:flex; gap:5px; }
+.dot { width:8px; height:8px; border-radius:4px; background:#1e2a40; border:1px solid rgba(91,141,217,0.3); cursor:pointer; transition:all 0.2s; }
+.dot.active { width:22px; background:#5b8dd9; }
+#thumbnails { background:#080f1f; padding:8px 16px 10px; display:flex; gap:7px; overflow-x:auto; justify-content:center; flex-shrink:0; }
+.thumb { flex-shrink:0; cursor:pointer; text-align:center; }
+.thumb-box { width:58px; height:33px; border-radius:4px; background:#0d1b3e; border:2px solid #1e2a40; display:flex; align-items:center; justify-content:center; transition:border-color 0.2s; }
+.thumb-box.active { border-color:#5b8dd9; }
+.thumb-label { color:#2a3a54; font-size:8px; margin-top:2px; max-width:58px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.thumb-label.active,.thumb-num.active { color:#5b8dd9; }
+.thumb-num { color:#2a3a54; font-size:11px; font-weight:700; }
+#hint { position:fixed; bottom:6px; right:12px; color:#1e2a40; font-size:10px; }
 </style>
 </head>
 <body>
 
 <div id="topbar">
-  <span class="brand">AbogadoCripto · Directo TPE</span>
-  <span class="counter" id="counter">1 / 16 · Portada</span>
+  <span class="brand">AbogadoCripto · Directo Extraordinario</span>
+  <span class="counter" id="counter">1 / 9 · Portada</span>
 </div>
 
 <div id="stage">
-  <div id="slide">
+ <div id="slide">
 
-    <!-- SLIDE 1: COVER -->
-    <div class="slide active s-base" style="background:linear-gradient(135deg,#0d1b3e 0%,#162040 60%,#1a2a4a 100%);">
-      <div class="glow-blue" style="top:0;right:0;width:400px;height:400px;"></div>
-      <div style="text-align:center;z-index:1;">
-        <div class="tag" style="color:#5b8dd9;">Sergi Andrés · AbogadoCripto</div>
-        <div style="font-size:clamp(32px,5vw,62px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:14px;">EL <span class="accent">1 DE JULIO</span><br>LO CAMBIA TODO</div>
-        <div style="font-size:clamp(14px,1.8vw,20px);color:#8ba8d4;margin-top:10px;">MiCA en vigor · DAC8 operativo · Tu exchange en la lista</div>
-        <div style="margin-top:32px;display:inline-block;background:rgba(91,141,217,0.15);border:1px solid rgba(91,141,217,0.4);border-radius:8px;padding:10px 24px;">
-          <span style="color:#5b8dd9;font-weight:700;font-size:14px;">Directo en vivo · Junio 2026</span>
-        </div>
+  <!-- SLIDE 1: PORTADA -->
+  <div class="slide active" style="background:linear-gradient(135deg,#0d1b3e 0%,#162040 60%,#1a2a4a 100%);">
+    <div style="position:absolute;top:0;right:0;width:500px;height:500px;background:radial-gradient(circle,rgba(91,141,217,0.15) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:0;left:0;width:300px;height:300px;background:radial-gradient(circle,rgba(239,68,68,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="text-align:center;z-index:1;">
+      <div style="font-size:12px;letter-spacing:4px;color:#5b8dd9;font-weight:600;margin-bottom:18px;text-transform:uppercase;">Sergi Andrés · AbogadoCripto · Directo Extraordinario</div>
+      <div style="font-size:clamp(28px,5vw,62px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:14px;">MICA ENTRA <span style="color:#5b8dd9;">EN VIGOR</span><br>EL 1 DE JULIO</div>
+      <div style="font-size:clamp(12px,1.6vw,18px);color:#8ba8d4;margin-top:12px;">Tu exchange puede cerrar en 25 días · Qué tienes que hacer hoy</div>
+      <div style="margin-top:32px;display:inline-flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+        <div style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:8px 20px;"><span style="color:#ff4444;font-weight:700;font-size:13px;">🔴 EN DIRECTO</span></div>
+        <div style="background:rgba(91,141,217,0.15);border:1px solid rgba(91,141,217,0.4);border-radius:8px;padding:8px 20px;"><span style="color:#5b8dd9;font-weight:700;font-size:13px;">25 días para el deadline</span></div>
       </div>
     </div>
-
-    <!-- SLIDE 2: URGENCY -->
-    <div class="slide s-base" style="background:#0d1b3e;">
-      <div class="glow-red" style="top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;"></div>
-      <div style="text-align:center;z-index:1;">
-        <div class="tag" style="color:#8ba8d4;">Cuenta atrás</div>
-        <div style="font-size:clamp(80px,12vw,130px);font-weight:900;color:#ff4444;line-height:1;">28</div>
-        <div style="font-size:clamp(20px,2.5vw,30px);font-weight:700;color:#fff;">DÍAS</div>
-        <div class="divider"></div>
-        <div style="font-size:clamp(14px,1.8vw,22px);color:#c8d8f0;max-width:500px;">El 1 de julio no es un titular.<br><strong style="color:#fff;">Es una fecha operativa con consecuencias reales.</strong></div>
-      </div>
-    </div>
-
-    <!-- SLIDE 3: MICA INTRO -->
-    <div class="slide s-base s-left" style="background:#0d1b3e;">
-      <div class="tag accent">Qué es MiCA y por qué importa ahora</div>
-      <div class="h1" style="margin-bottom:24px;">El reglamento que<br><span class="accent">cambia las reglas</span><br>del cripto en Europa</div>
-      <div style="display:flex;flex-direction:column;gap:12px;width:100%;">
-        <div class="card" style="display:flex;align-items:center;gap:14px;"><span style="font-size:22px;">📋</span><div><div style="color:#fff;font-weight:700;font-size:15px;">Licencia CASP obligatoria</div><div class="sub">Todos los exchanges que operan en la UE necesitan autorización como Crypto Asset Service Provider</div></div></div>
-        <div class="card" style="display:flex;align-items:center;gap:14px;"><span style="font-size:22px;">🌍</span><div><div style="color:#fff;font-weight:700;font-size:15px;">Pasaporte europeo</div><div class="sub">Una licencia nacional permite operar en los 27 países automáticamente. Sin autorizaciones adicionales.</div></div></div>
-        <div class="card" style="display:flex;align-items:center;gap:14px;"><span style="font-size:22px;">⚡</span><div><div style="color:#fff;font-weight:700;font-size:15px;">Sin prórroga</div><div class="sub">El período transitorio termina el 1 de julio. Lo que no esté autorizado, no puede operar.</div></div></div>
-      </div>
-    </div>
-
-    <!-- SLIDE 4: EXCHANGES -->
-    <div class="slide s-base s-left" style="background:#0d1b3e;padding:28px 36px;">
-      <div class="tag accent">Registro ESMA + Banco de España · Mayo 2026</div>
-      <div class="h2" style="margin-bottom:18px;">¿Tu exchange tiene licencia?</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;width:100%;">
-        <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:14px;">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;"><span>🟢</span><span style="color:#22c55e;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Licencia CNMV España</span></div>
-          <div style="color:#c8f0d8;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(34,197,94,0.1);">Bit2Me</div>
-          <div style="color:#c8f0d8;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(34,197,94,0.1);">BBVA</div>
-          <div style="color:#c8f0d8;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(34,197,94,0.1);">Openbank</div>
-          <div style="color:#c8f0d8;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(34,197,94,0.1);">CECABANK</div>
-          <div style="color:#c8f0d8;font-size:13px;padding:3px 0;">Criptan</div>
-        </div>
-        <div style="background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.3);border-radius:10px;padding:14px;">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;"><span>🟡</span><span style="color:#eab308;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Pasaporte EU (fuera ES)</span></div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">OKX (Malta)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Kraken (Irlanda)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Coinbase (Lux.)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Revolut (Chipre)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">eToro (Chipre)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Bitstamp (Lux.)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Bitpanda (Austria)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Bybit EU (Austria)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Gemini (Malta)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Crypto.com (Malta)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(234,179,8,0.1);">Bitvavo (NL)</div>
-          <div style="color:#fef3c7;font-size:12px;padding:2px 0;">KuCoin EU (Austria)</div>
-        </div>
-        <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:14px;">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;"><span>🔴</span><span style="color:#ef4444;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Sin licencia MiCA</span></div>
-          <div style="color:#fecaca;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(239,68,68,0.1);">HTX</div>
-          <div style="color:#fecaca;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(239,68,68,0.1);">Gate.io</div>
-          <div style="color:#fecaca;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(239,68,68,0.1);">MEXC</div>
-          <div style="color:#fecaca;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(239,68,68,0.1);">Phemex</div>
-          <div style="color:#fecaca;font-size:13px;padding:3px 0;">Poloniex</div>
-          <div style="margin-top:10px;background:rgba(239,68,68,0.15);border-radius:6px;padding:8px;"><div style="color:#ff4444;font-size:11px;font-weight:700;">⚠️ No pueden operar legalmente en la UE desde el 1 de julio</div></div>
-        </div>
-      </div>
-      <div style="margin-top:8px;font-size:10px;color:#4a6fa5;">Fuente: Registro CASP ESMA + VASP Banco de España · 22/05/2026</div>
-    </div>
-
-    <!-- SLIDE 5: USDT -->
-    <div class="slide s-base" style="background:#0d1b3e;">
-      <div style="text-align:center;z-index:1;max-width:640px;">
-        <div class="tag accent">El activo que más gente tiene</div>
-        <div class="h1" style="margin-bottom:8px;">¿Qué pasa con <span style="color:#26a17b;">USDT</span>?</div>
-        <div class="divider"></div>
-        <div style="display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:8px;">
-          <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(239,68,68,0.2);border-left:3px solid #ef4444;border-radius:8px;padding:13px 15px;"><div style="color:#ef4444;font-size:18px;margin-top:2px;">→</div><div style="color:#c8d8f0;font-size:15px;line-height:1.5;">Tether (USDT) <strong>NO tiene licencia MiCA</strong>. No cumple los requisitos de reservas exigidos por el reglamento.</div></div>
-          <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(234,179,8,0.2);border-left:3px solid #eab308;border-radius:8px;padding:13px 15px;"><div style="color:#eab308;font-size:18px;margin-top:2px;">→</div><div style="color:#c8d8f0;font-size:15px;line-height:1.5;">Los exchanges con licencia MiCA están <strong>retirando o limitando USDT</strong> para usuarios europeos. Ya está pasando.</div></div>
-          <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(91,141,217,0.2);border-left:3px solid #5b8dd9;border-radius:8px;padding:13px 15px;"><div style="color:#5b8dd9;font-size:18px;margin-top:2px;">→</div><div style="color:#c8d8f0;font-size:15px;line-height:1.5;">USDC (Circle) <strong>sí tiene licencia MiCA</strong>. Es el stablecoin regulado de referencia en Europa a partir de julio.</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SLIDE 6: DAC8 INTRO -->
-    <div class="slide s-base s-left" style="background:#0d1b3e;">
-      <div class="glow-red" style="top:0;right:0;width:300px;height:300px;"></div>
-      <div class="tag" style="color:#ef4444;">La otra bomba del 1 de julio</div>
-      <div class="h1" style="margin-bottom:8px;">DAC8 <span class="red">ya está</span><br>funcionando</div>
-      <div style="font-size:14px;color:#8ba8d4;margin-bottom:22px;">Directiva europea de intercambio automático de información fiscal sobre criptoactivos</div>
-      <div style="display:flex;flex-direction:column;gap:12px;width:100%;">
-        <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid rgba(239,68,68,0.2);border-left:3px solid #ef4444;border-radius:8px;padding:12px 15px;"><span style="font-size:20px;">🔄</span><div><div style="color:#fff;font-weight:700;font-size:14px;">Intercambio automático</div><div class="sub">Los exchanges con licencia MiCA reportan AUTOMÁTICAMENTE a las agencias tributarias del país de residencia del usuario.</div></div></div>
-        <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid rgba(234,179,8,0.2);border-left:3px solid #eab308;border-radius:8px;padding:12px 15px;"><span style="font-size:20px;">🌐</span><div><div style="color:#fff;font-weight:700;font-size:14px;">Alcance total</div><div class="sub">Cubre todos los criptoactivos: Bitcoin, Ethereum, stablecoins, NFTs con valor económico. Sin excepciones.</div></div></div>
-        <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid rgba(91,141,217,0.2);border-left:3px solid #5b8dd9;border-radius:8px;padding:12px 15px;"><span style="font-size:20px;">📅</span><div><div style="color:#fff;font-weight:700;font-size:14px;">Datos desde 2026</div><div class="sub">El primer intercambio se produce en 2027, con información del año fiscal 2026. Lo de 2026 ya queda registrado.</div></div></div>
-      </div>
-    </div>
-
-    <!-- SLIDE 7: DAC8 HACIENDA -->
-    <div class="slide s-base" style="background:#0d1b3e;">
-      <div class="tag" style="color:#ef4444;">Lo que Hacienda ya sabe de ti</div>
-      <div class="h2" style="text-align:center;margin-bottom:20px;">Datos que el exchange<br><span class="red">reporta automáticamente</span></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:720px;">
-        <div class="card-red" style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:20px;">👤</span><div><div style="color:#fff;font-weight:700;font-size:13px;">Identidad completa</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Nombre, DNI/pasaporte, dirección, fecha de nacimiento, país de residencia fiscal</div></div></div>
-        <div class="card-red" style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:20px;">💰</span><div><div style="color:#fff;font-weight:700;font-size:13px;">Saldo total</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Valor en euros de todos tus activos a 31 de diciembre de cada año</div></div></div>
-        <div class="card-red" style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:20px;">📊</span><div><div style="color:#fff;font-weight:700;font-size:13px;">Operaciones del año</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Compras, ventas, swaps, transferencias. Importe, fecha y tipo de operación</div></div></div>
-        <div class="card-red" style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:20px;">🏦</span><div><div style="color:#fff;font-weight:700;font-size:13px;">Ingresos por cripto</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Staking, lending, airdrops, rendimientos DeFi. Todo lo que hayas recibido</div></div></div>
-        <div class="card-red" style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:20px;">🔗</span><div><div style="color:#fff;font-weight:700;font-size:13px;">Wallets asociadas</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Direcciones de wallet vinculadas a tu cuenta KYC en el exchange</div></div></div>
-        <div class="card-red" style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:20px;">💱</span><div><div style="color:#fff;font-weight:700;font-size:13px;">Conversiones a fiat</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Cada vez que has convertido cripto a euros o retirado a cuenta bancaria</div></div></div>
-      </div>
-      <div style="margin-top:16px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);border-radius:10px;padding:11px 22px;text-align:center;">
-        <span style="color:#ff4444;font-weight:800;font-size:15px;">Si tienes KYC en un exchange con licencia MiCA, Hacienda ya tiene tus datos.</span>
-      </div>
-    </div>
-
-    <!-- SLIDE 8: IRPF COMO -->
-    <div class="slide s-base s-left" style="background:#0d1b3e;">
-      <div class="tag accent">Lo que tienes que declarar</div>
-      <div class="h2" style="margin-bottom:20px;">IRPF y cripto:<br><span class="accent">así funciona realmente</span></div>
-      <div style="display:flex;flex-direction:column;gap:11px;width:100%;">
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(239,68,68,0.25);border-left:4px solid #ef4444;border-radius:10px;padding:13px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="color:#fff;font-weight:800;font-size:14px;">Ganancia patrimonial</div><div style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);border-radius:4px;padding:2px 8px;color:#ef4444;font-size:10px;font-weight:700;">Base del ahorro</div></div>
-          <div style="color:#8ba8d4;font-size:12px;margin-bottom:3px;"><span style="color:#6a8ab4;">Cuándo: </span>Cuando vendes, swapeas o usas cripto para pagar</div>
-          <div style="color:#c8d8f0;font-size:12px;"><span style="color:#ef4444;font-weight:600;">Tipos: </span>19% hasta 6.000€ · 21% hasta 50.000€ · 23% hasta 200.000€ · 27% más de 200.000€</div>
-        </div>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(234,179,8,0.25);border-left:4px solid #eab308;border-radius:10px;padding:13px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="color:#fff;font-weight:800;font-size:14px;">Rendimiento del capital mobiliario</div><div style="background:rgba(234,179,8,0.2);border:1px solid rgba(234,179,8,0.4);border-radius:4px;padding:2px 8px;color:#eab308;font-size:10px;font-weight:700;">Base del ahorro</div></div>
-          <div style="color:#8ba8d4;font-size:12px;margin-bottom:3px;"><span style="color:#6a8ab4;">Cuándo: </span>Staking, lending, airdrops con valor, intereses DeFi</div>
-          <div style="color:#c8d8f0;font-size:12px;"><span style="color:#eab308;font-weight:600;">Tipos: </span>Mismos tramos que ganancia patrimonial</div>
-        </div>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(91,141,217,0.25);border-left:4px solid #5b8dd9;border-radius:10px;padding:13px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="color:#fff;font-weight:800;font-size:14px;">Modelos informativos</div><div style="background:rgba(91,141,217,0.2);border:1px solid rgba(91,141,217,0.4);border-radius:4px;padding:2px 8px;color:#5b8dd9;font-size:10px;font-weight:700;">Sin tributación directa</div></div>
-          <div style="color:#8ba8d4;font-size:12px;margin-bottom:3px;"><span style="color:#6a8ab4;">Cuándo: </span>Modelo 172 (saldos), 173 (operaciones), 721 (exterior &gt;50k€)</div>
-          <div style="color:#c8d8f0;font-size:12px;"><span style="color:#5b8dd9;font-weight:600;">Atención: </span>Su omisión genera sanciones graves aunque no haya impuesto a pagar</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SLIDE 9: IRPF ERRORES -->
-    <div class="slide s-base" style="background:#0d1b3e;">
-      <div class="tag" style="color:#eab308;">Lo que veo cada semana en consulta</div>
-      <div class="h2" style="text-align:center;margin-bottom:18px;">Los 5 errores que<br><span class="yellow">más caro cuestan</span></div>
-      <div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:720px;">
-        <div class="card-yellow" style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px;"><div style="color:#eab308;font-weight:900;font-size:16px;min-width:26px;">01</div><div><div style="color:#ff4444;font-weight:700;font-size:12px;margin-bottom:2px;">❌ Creer que si no conviertes a euros no tienes que declarar</div><div style="color:#8ba8d4;font-size:12px;">✓ Falso. Un swap BTC→ETH es una transmisión patrimonial. Genera ganancia o pérdida en ese momento.</div></div></div>
-        <div class="card-yellow" style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px;"><div style="color:#eab308;font-weight:900;font-size:16px;min-width:26px;">02</div><div><div style="color:#ff4444;font-weight:700;font-size:12px;margin-bottom:2px;">❌ No declarar el staking porque "es muy poco"</div><div style="color:#8ba8d4;font-size:12px;">✓ No hay mínimo exento para rendimientos de capital mobiliario en cripto. Todo suma.</div></div></div>
-        <div class="card-yellow" style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px;"><div style="color:#eab308;font-weight:900;font-size:16px;min-width:26px;">03</div><div><div style="color:#ff4444;font-weight:700;font-size:12px;margin-bottom:2px;">❌ No presentar el Modelo 721 porque "son mis propias wallets"</div><div style="color:#8ba8d4;font-size:12px;">✓ Si tienes más de 50.000€ en custodia de terceros fuera de España, es obligatorio. Sanción mínima: 5.000€.</div></div></div>
-        <div class="card-yellow" style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px;"><div style="color:#eab308;font-weight:900;font-size:16px;min-width:26px;">04</div><div><div style="color:#ff4444;font-weight:700;font-size:12px;margin-bottom:2px;">❌ Usar FIFO de forma incorrecta o no usarlo</div><div style="color:#8ba8d4;font-size:12px;">✓ Hacienda exige FIFO. Si tu software lo calcula diferente, hay discrepancia con lo que reporta el exchange.</div></div></div>
-        <div class="card-yellow" style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px;"><div style="color:#eab308;font-weight:900;font-size:16px;min-width:26px;">05</div><div><div style="color:#ff4444;font-weight:700;font-size:12px;margin-bottom:2px;">❌ Regularizar solo los años recientes</div><div style="color:#8ba8d4;font-size:12px;">✓ La prescripción puede alargarse a 10 años si Hacienda acredita ocultación. Los años anteriores no siempre están fuera de alcance.</div></div></div>
-      </div>
-    </div>
-
-    <!-- SLIDE 10: MICA CONSECUENCIAS -->
-    <div class="slide s-base" style="background:#0d1b3e;">
-      <div class="tag accent">A partir del 1 de julio</div>
-      <div class="h2" style="text-align:center;margin-bottom:20px;">Qué puede pasar<br><span class="accent">en la práctica</span></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:740px;">
-        <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.25);border-top:3px solid #ef4444;border-radius:10px;padding:15px 16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:22px;">🚫</span><span style="font-size:10px;font-weight:700;color:#ef4444;background:rgba(239,68,68,0.2);padding:2px 7px;border-radius:4px;letter-spacing:1px;">RIESGO INMEDIATO</span></div><div style="color:#fff;font-weight:800;font-size:14px;margin-bottom:5px;">Exchanges bloqueados</div><div style="color:#8ba8d4;font-size:12px;line-height:1.5;">Los exchanges sin licencia pueden bloquear cuentas de usuarios europeos sin previo aviso.</div></div>
-        <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.25);border-top:3px solid #ef4444;border-radius:10px;padding:15px 16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:22px;">💸</span><span style="font-size:10px;font-weight:700;color:#ef4444;background:rgba(239,68,68,0.2);padding:2px 7px;border-radius:4px;letter-spacing:1px;">RIESGO REAL</span></div><div style="color:#fff;font-weight:800;font-size:14px;margin-bottom:5px;">Fondos inaccesibles</div><div style="color:#8ba8d4;font-size:12px;line-height:1.5;">No pierdes el dinero, pero puedes quedarte sin acceso días o semanas en el momento que menos conviene.</div></div>
-        <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-top:3px solid #eab308;border-radius:10px;padding:15px 16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:22px;">📊</span><span style="font-size:10px;font-weight:700;color:#eab308;background:rgba(234,179,8,0.2);padding:2px 7px;border-radius:4px;letter-spacing:1px;">YA ESTÁ PASANDO</span></div><div style="color:#fff;font-weight:800;font-size:14px;margin-bottom:5px;">Reporting automático</div><div style="color:#8ba8d4;font-size:12px;line-height:1.5;">Los exchanges con licencia reportan a Hacienda desde el primer día. Lo no declarado crea discrepancias.</div></div>
-        <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-top:3px solid #eab308;border-radius:10px;padding:15px 16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:22px;">⚖️</span><span style="font-size:10px;font-weight:700;color:#eab308;background:rgba(234,179,8,0.2);padding:2px 7px;border-radius:4px;letter-spacing:1px;">RIESGO FISCAL</span></div><div style="color:#fff;font-weight:800;font-size:14px;margin-bottom:5px;">Sanciones automáticas</div><div style="color:#8ba8d4;font-size:12px;line-height:1.5;">Omitir el 172, 173 o 721 con datos que Hacienda ya tiene puede derivar en expediente sancionador.</div></div>
-      </div>
-      <div style="margin-top:14px;background:rgba(91,141,217,0.1);border:1px solid rgba(91,141,217,0.3);border-radius:10px;padding:10px 22px;text-align:center;">
-        <span style="color:#c8d8f0;font-size:14px;">La ventana para actuar se cierra el <strong style="color:#5b8dd9;">1 de julio</strong>. No el año que viene.</span>
-      </div>
-    </div>
-
-    <!-- SLIDE 11: PROTOCOLO -->
-    <div class="slide s-base s-left" style="background:#0d1b3e;">
-      <div class="tag accent">Lo que yo haría antes del 1 de julio</div>
-      <div class="h2" style="margin-bottom:24px;">El protocolo <span class="accent">en 3 pasos</span></div>
-      <div style="display:flex;flex-direction:column;gap:14px;width:100%;">
-        <div style="display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(91,141,217,0.2);border-radius:12px;padding:16px 18px;"><div style="font-size:32px;font-weight:900;color:#5b8dd9;opacity:0.8;min-width:46px;">01</div><div><div style="color:#fff;font-weight:700;font-size:16px;margin-bottom:5px;">Identifica dónde tienes tus activos</div><div class="sub">Cruza tu exchange con la lista. Si está en rojo, mueve antes del 1 de julio. No esperes a que cierren el grifo.</div></div></div>
-        <div style="display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(234,179,8,0.2);border-radius:12px;padding:16px 18px;"><div style="font-size:32px;font-weight:900;color:#eab308;opacity:0.8;min-width:46px;">02</div><div><div style="color:#fff;font-weight:700;font-size:16px;margin-bottom:5px;">Pon en orden tu situación fiscal</div><div class="sub">DAC8 está operativo. Los exchanges reportan automáticamente a Hacienda. Lo que no declaraste ya está en el radar.</div></div></div>
-        <div style="display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(34,197,94,0.2);border-radius:12px;padding:16px 18px;"><div style="font-size:32px;font-weight:900;color:#22c55e;opacity:0.8;min-width:46px;">03</div><div><div style="color:#fff;font-weight:700;font-size:16px;margin-bottom:5px;">Decide tu estructura antes de que cambien las reglas</div><div class="sub">Residencia fiscal, bancarización, estrategia de salida. Cada mes que pasa tienes menos opciones.</div></div></div>
-      </div>
-    </div>
-
-    <!-- SLIDE 12: CASOS -->
-    <div class="slide s-base" style="background:#0d1b3e;">
-      <div class="tag accent">Casos reales · Esta semana en consulta</div>
-      <div class="h2" style="text-align:center;margin-bottom:22px;">Esto no es <span class="red">teoría</span></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;">
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(239,68,68,0.25);border-top:3px solid #ef4444;border-radius:10px;padding:16px;"><div style="color:#ef4444;font-weight:800;font-size:17px;">Pablo</div><div style="color:#8ba8d4;font-size:11px;margin-bottom:8px;margin-top:2px;">Dentista · 52 años</div><div style="color:#c8d8f0;font-size:13px;line-height:1.6;">80.000€ en MEXC sin declarar. MEXC no tiene licencia MiCA. No sabe cómo mover sin que Hacienda lo vea.</div></div>
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(234,179,8,0.25);border-top:3px solid #eab308;border-radius:10px;padding:16px;"><div style="color:#eab308;font-weight:800;font-size:17px;">Álvarito</div><div style="color:#8ba8d4;font-size:11px;margin-bottom:8px;margin-top:2px;">Arquitecto · 47 años</div><div style="color:#c8d8f0;font-size:13px;line-height:1.6;">Lleva 3 años acumulando BTC sin declarar. DAC8 ya está reportando a su exchange. Quiere saber si puede regularizar.</div></div>
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(91,141,217,0.25);border-top:3px solid #5b8dd9;border-radius:10px;padding:16px;"><div style="color:#5b8dd9;font-weight:800;font-size:17px;">Javi</div><div style="color:#8ba8d4;font-size:11px;margin-bottom:8px;margin-top:2px;">Empresario · 55 años</div><div style="color:#c8d8f0;font-size:13px;line-height:1.6;">Quiere cambiar residencia. No sabe si Hacienda le puede perseguir después de irse.</div></div>
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(139,92,246,0.25);border-top:3px solid #8b5cf6;border-radius:10px;padding:16px;"><div style="color:#8b5cf6;font-weight:800;font-size:17px;">Ernesto</div><div style="color:#8ba8d4;font-size:11px;margin-bottom:8px;margin-top:2px;">Ingeniero · 43 años</div><div style="color:#c8d8f0;font-size:13px;line-height:1.6;">Todo en Binance. Quiere saber si Binance tiene licencia MiCA y qué pasa con sus USDT.</div></div>
-      </div>
-    </div>
-
-    <!-- SLIDE 13: TPE INTRO -->
-    <div class="slide s-base" style="background:linear-gradient(135deg,#0d1b3e 0%,#162040 100%);">
-      <div class="glow-blue" style="left:0;bottom:0;width:400px;height:400px;"></div>
-      <div style="text-align:center;z-index:1;">
-        <div class="tag accent">La solución</div>
-        <div style="font-size:18px;color:#8ba8d4;margin-bottom:6px;">Presentando</div>
-        <div style="font-size:clamp(40px,6vw,68px);font-weight:900;color:#fff;line-height:1;">TU PLAN DE</div>
-        <div style="font-size:clamp(40px,6vw,68px);font-weight:900;color:#5b8dd9;line-height:1;">ESCAPE</div>
-        <div style="width:80px;height:4px;background:#5b8dd9;margin:20px auto;border-radius:2px;"></div>
-        <div style="font-size:clamp(14px,1.8vw,18px);color:#c8d8f0;max-width:480px;line-height:1.6;">3 módulos · 8 clases · 3 directos privados en vivo<br><span style="color:#5b8dd9;font-weight:700;">Todo lo que necesitas resuelto antes del 1 de julio</span></div>
-      </div>
-    </div>
-
-    <!-- SLIDE 14: MODULOS -->
-    <div class="slide s-base s-left" style="background:#0d1b3e;padding:26px 36px;">
-      <div class="tag accent">Contenido del programa</div>
-      <div class="h2" style="margin-bottom:16px;">3 módulos · 3 semanas</div>
-      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
-        <div style="display:flex;gap:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(91,141,217,0.25);border-left:4px solid #5b8dd9;border-radius:10px;padding:13px 15px;"><div style="min-width:50px;"><div style="color:#5b8dd9;font-weight:800;font-size:11px;text-transform:uppercase;">8 jun</div></div><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;"><span style="color:#5b8dd9;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Módulo 1</span><span style="color:#fff;font-weight:800;font-size:15px;">¿Estás en la lista?</span></div><div style="color:#8ba8d4;font-size:12px;margin-bottom:3px;">IRPF · Modelo 172 · Modelo 173 · Modelo 721</div><div style="color:#4a6fa5;font-size:11px;">Sergi · Jose Antonio · Esteban · <span style="color:#5b8dd9;">Directo Q&A: 9 jun</span></div></div></div>
-        <div style="display:flex;gap:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(139,92,246,0.25);border-left:4px solid #8b5cf6;border-radius:10px;padding:13px 15px;"><div style="min-width:50px;"><div style="color:#8b5cf6;font-weight:800;font-size:11px;text-transform:uppercase;">15 jun</div></div><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;"><span style="color:#8b5cf6;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Módulo 2</span><span style="color:#fff;font-weight:800;font-size:15px;">El protocolo</span></div><div style="color:#8ba8d4;font-size:12px;margin-bottom:3px;">Estrategia de entrada · Estrategia de salida · Defensa ante inspección</div><div style="color:#4a6fa5;font-size:11px;">Sergi · Jesús Lorente · Carlos Salinas · <span style="color:#8b5cf6;">Directo Q&A: 16 jun</span></div></div></div>
-        <div style="display:flex;gap:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(34,197,94,0.25);border-left:4px solid #22c55e;border-radius:10px;padding:13px 15px;"><div style="min-width:50px;"><div style="color:#22c55e;font-weight:800;font-size:11px;text-transform:uppercase;">22 jun</div></div><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;"><span style="color:#22c55e;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Módulo 3</span><span style="color:#fff;font-weight:800;font-size:15px;">Salida soberana</span></div><div style="color:#8ba8d4;font-size:12px;margin-bottom:3px;">Residencia fiscal · Neobancos · Tarjetas cripto</div><div style="color:#4a6fa5;font-size:11px;">Sergi · Marc · <span style="color:#22c55e;">Directo Q&A: 23 jun</span></div></div></div>
-      </div>
-      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-        <div style="background:rgba(91,141,217,0.1);border:1px solid rgba(91,141,217,0.25);border-radius:6px;padding:5px 11px;color:#8ba8d4;font-size:11px;">🎁 Bonus privacidad financiera (hasta domingo)</div>
-        <div style="background:rgba(91,141,217,0.1);border:1px solid rgba(91,141,217,0.25);border-radius:6px;padding:5px 11px;color:#8ba8d4;font-size:11px;">📚 Acceso de por vida</div>
-        <div style="background:rgba(91,141,217,0.1);border:1px solid rgba(91,141,217,0.25);border-radius:6px;padding:5px 11px;color:#8ba8d4;font-size:11px;">🔒 3 directos privados en vivo</div>
-      </div>
-    </div>
-
-    <!-- SLIDE 15: PRECIO -->
-    <div class="slide s-base" style="background:#0d1b3e;">
-      <div style="text-align:center;z-index:1;">
-        <div class="tag accent">Inversión</div>
-        <div style="display:flex;gap:20px;justify-content:center;margin-bottom:24px;">
-          <div style="background:linear-gradient(135deg,rgba(91,141,217,0.15),rgba(91,141,217,0.05));border:2px solid #5b8dd9;border-radius:16px;padding:28px 38px;text-align:center;min-width:180px;">
-            <div style="color:#5b8dd9;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">Pago único</div>
-            <div style="color:#fff;font-size:clamp(40px,5vw,58px);font-weight:900;line-height:1;">497€</div>
-            <div style="color:#8ba8d4;font-size:13px;margin-top:7px;">Acceso inmediato</div>
-          </div>
-          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 38px;text-align:center;min-width:180px;">
-            <div style="color:#8ba8d4;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">Fraccionado</div>
-            <div style="color:#c8d8f0;font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1;">2×260€</div>
-            <div style="color:#8ba8d4;font-size:13px;margin-top:7px;">520€ total</div>
-          </div>
-        </div>
-        <div style="background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.3);border-radius:12px;padding:14px 28px;display:inline-block;margin-bottom:20px;">
-          <div style="color:#eab308;font-weight:700;font-size:15px;">🎁 Bonus privacidad financiera operativa</div>
-          <div style="color:#c8d8f0;font-size:13px;margin-top:3px;">Solo disponible hasta el <strong>domingo</strong></div>
-        </div>
-        <div style="font-size:15px;color:#8ba8d4;">Alumni con descuento VIP → escríbeme por privado <span style="color:#5b8dd9;font-weight:700;">@abogado_cripto</span></div>
-        <div style="margin-top:20px;font-size:clamp(16px,2vw,22px);font-weight:800;color:#fff;">🔗 abogadocripto.io/landingtpe</div>
-      </div>
-    </div>
-
-    <!-- SLIDE 16: CIERRE -->
-    <div class="slide s-base" style="background:linear-gradient(135deg,#0d1b3e 0%,#162040 100%);">
-      <div class="glow-blue" style="top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;"></div>
-      <div style="text-align:center;z-index:1;">
-        <div style="font-size:clamp(30px,5vw,50px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:20px;">El enlace está<br>en el chat.</div>
-        <div style="width:80px;height:4px;background:#5b8dd9;margin:0 auto 20px;border-radius:2px;"></div>
-        <div style="font-size:clamp(14px,1.8vw,20px);color:#8ba8d4;margin-bottom:28px;line-height:1.6;">Los bonus de privacidad solo hasta el <span style="color:#eab308;font-weight:700;">domingo</span>.<br>A partir del lunes el precio se mantiene pero los bonus desaparecen.</div>
-        <div style="font-size:clamp(18px,2.5vw,28px);font-weight:900;color:#5b8dd9;">abogadocripto.io/landingtpe</div>
-        <div style="font-size:14px;color:#4a6fa5;margin-top:20px;">Dudas y descuento alumni → @abogado_cripto</div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- SLIDE 2: EXCHANGES CON MICA - CNMV -->
+  <div class="slide" style="background:#0d1b3e;align-items:flex-start;padding:28px 36px;">
+    <div style="font-size:11px;color:#22c55e;letter-spacing:3px;font-weight:600;text-transform:uppercase;margin-bottom:8px;">🟢 Licencia MiCA · Supervisión CNMV España directa</div>
+    <div style="font-size:clamp(20px,3vw,34px);font-weight:900;color:#fff;margin-bottom:18px;">Autorizados por el regulador <span style="color:#22c55e;">español</span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:100%;">
+      <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🏦</div>
+        <div style="color:#22c55e;font-weight:800;font-size:15px;">Bit2Me</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Exchange español</div>
+        <div style="margin-top:8px;background:rgba(34,197,94,0.15);border-radius:4px;padding:3px 6px;font-size:10px;color:#22c55e;font-weight:700;">CNMV ✓</div>
+      </div>
+      <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🏛️</div>
+        <div style="color:#22c55e;font-weight:800;font-size:15px;">BBVA</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Banco tradicional</div>
+        <div style="margin-top:8px;background:rgba(34,197,94,0.15);border-radius:4px;padding:3px 6px;font-size:10px;color:#22c55e;font-weight:700;">CNMV ✓</div>
+      </div>
+      <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">📱</div>
+        <div style="color:#22c55e;font-weight:800;font-size:15px;">Openbank</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Banco digital</div>
+        <div style="margin-top:8px;background:rgba(34,197,94,0.15);border-radius:4px;padding:3px 6px;font-size:10px;color:#22c55e;font-weight:700;">CNMV ✓</div>
+      </div>
+      <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🏦</div>
+        <div style="color:#22c55e;font-weight:800;font-size:15px;">CECABANK</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Banca mayorista</div>
+        <div style="margin-top:8px;background:rgba(34,197,94,0.15);border-radius:4px;padding:3px 6px;font-size:10px;color:#22c55e;font-weight:700;">CNMV ✓</div>
+      </div>
+      <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">₿</div>
+        <div style="color:#22c55e;font-weight:800;font-size:15px;">Criptan</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Exchange español</div>
+        <div style="margin-top:8px;background:rgba(34,197,94,0.15);border-radius:4px;padding:3px 6px;font-size:10px;color:#22c55e;font-weight:700;">CNMV ✓</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:10px 16px;width:100%;">
+      <span style="color:#22c55e;font-weight:700;font-size:13px;">✓ Supervisión directa del regulador español · Máxima protección para el usuario en España</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: PASAPORTE EU - PARTE 1 -->
+  <div class="slide" style="background:#0d1b3e;align-items:flex-start;padding:28px 36px;">
+    <div style="font-size:11px;color:#eab308;letter-spacing:3px;font-weight:600;text-transform:uppercase;margin-bottom:8px;">🟡 Pasaporte EU · Licencia MiCA válida en España (regulados fuera)</div>
+    <div style="font-size:clamp(18px,2.5vw,30px);font-weight:900;color:#fff;margin-bottom:16px;">Licencia válida · <span style="color:#eab308;">Supervisor no español</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;">
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">OKX</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Malta</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Kraken</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Irlanda</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Coinbase</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Luxemburgo</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Revolut</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Chipre</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">eToro</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Chipre</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Bitstamp</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Luxemburgo</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Bitpanda</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Austria</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Bybit EU</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Austria</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.2);border-radius:8px;padding:9px 14px;width:100%;">
+      <span style="color:#eab308;font-size:12px;font-weight:600;">⚠️ Legales en España vía pasaporte EU · Supervisados por reguladores de Malta, Irlanda, Luxemburgo, Chipre o Austria — no por la CNMV</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: PASAPORTE EU - PARTE 2 -->
+  <div class="slide" style="background:#0d1b3e;align-items:flex-start;padding:28px 36px;">
+    <div style="font-size:11px;color:#eab308;letter-spacing:3px;font-weight:600;text-transform:uppercase;margin-bottom:8px;">🟡 Pasaporte EU · Continúa la lista</div>
+    <div style="font-size:clamp(18px,2.5vw,30px);font-weight:900;color:#fff;margin-bottom:16px;">Más exchanges con <span style="color:#eab308;">licencia MiCA válida</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;">
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Gemini</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Malta</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Crypto.com</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Malta</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Bitvavo</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Países Bajos</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">KuCoin EU</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Austria</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Trade Republic</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Alemania</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">Capital.com</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">UE</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">N26</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Alemania</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+      <div style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:13px;text-align:center;">
+        <div style="color:#eab308;font-weight:800;font-size:14px;">flatexDEGIRO</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:3px;">Alemania</div>
+        <div style="margin-top:6px;background:rgba(234,179,8,0.15);border-radius:4px;padding:2px 6px;font-size:10px;color:#eab308;">MiCA ✓</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.2);border-radius:8px;padding:9px 14px;width:100%;font-size:11px;color:#6a8ab4;">
+      Fuente: Registro CASP ESMA · Mayo 2026 · También con pasaporte EU: IG Europe · Trading 212
+    </div>
+  </div>
+
+  <!-- SLIDE 5: SIN LICENCIA -->
+  <div class="slide" style="background:#0d1b3e;align-items:center;justify-content:center;">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(239,68,68,0.07) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="font-size:11px;color:#ef4444;letter-spacing:3px;font-weight:600;text-transform:uppercase;margin-bottom:12px;text-align:center;">🔴 Sin licencia MiCA confirmada en ESMA · Mayo 2026</div>
+    <div style="font-size:clamp(22px,3.5vw,42px);font-weight:900;color:#fff;text-align:center;margin-bottom:24px;">No pueden operar legalmente<br><span style="color:#ef4444;">en la UE desde el 1 de julio</span></div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;">
+      <div style="background:rgba(239,68,68,0.08);border:2px solid rgba(239,68,68,0.4);border-radius:14px;padding:20px 28px;text-align:center;min-width:120px;">
+        <div style="color:#ff4444;font-weight:900;font-size:22px;">HTX</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Sin registro EU</div>
+      </div>
+      <div style="background:rgba(239,68,68,0.08);border:2px solid rgba(239,68,68,0.4);border-radius:14px;padding:20px 28px;text-align:center;min-width:120px;">
+        <div style="color:#ff4444;font-weight:900;font-size:22px;">Gate.io</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Sin registro EU</div>
+      </div>
+      <div style="background:rgba(239,68,68,0.08);border:2px solid rgba(239,68,68,0.4);border-radius:14px;padding:20px 28px;text-align:center;min-width:120px;">
+        <div style="color:#ff4444;font-weight:900;font-size:22px;">MEXC</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Sin registro EU</div>
+      </div>
+      <div style="background:rgba(239,68,68,0.08);border:2px solid rgba(239,68,68,0.4);border-radius:14px;padding:20px 28px;text-align:center;min-width:120px;">
+        <div style="color:#ff4444;font-weight:900;font-size:22px;">Phemex</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Sin registro EU</div>
+      </div>
+      <div style="background:rgba(239,68,68,0.08);border:2px solid rgba(239,68,68,0.4);border-radius:14px;padding:20px 28px;text-align:center;min-width:120px;">
+        <div style="color:#ff4444;font-weight:900;font-size:22px;">Poloniex</div>
+        <div style="color:#6a8ab4;font-size:11px;margin-top:4px;">Sin registro EU</div>
+      </div>
+    </div>
+    <div style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);border-radius:10px;padding:12px 28px;text-align:center;max-width:680px;">
+      <span style="color:#ff4444;font-weight:800;font-size:14px;">Si tienes fondos en alguno de estos exchanges, tienes un problema concreto que resolver antes del 1 de julio.</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: TPE INTRO -->
+  <div class="slide" style="background:linear-gradient(135deg,#0d1b3e 0%,#162040 100%);">
+    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 30% 70%,rgba(91,141,217,0.12) 0%,transparent 60%);pointer-events:none;"></div>
+    <div style="text-align:center;z-index:1;">
+      <div style="font-size:12px;color:#5b8dd9;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;font-weight:600;">La solución que necesitas antes del 1 de julio</div>
+      <div style="font-size:clamp(14px,2vw,20px);color:#8ba8d4;margin-bottom:8px;">Presentando la 2ª edición de</div>
+      <div style="font-size:clamp(36px,6vw,70px);font-weight:900;color:#fff;line-height:1;">TU PLAN DE</div>
+      <div style="font-size:clamp(36px,6vw,70px);font-weight:900;color:#5b8dd9;line-height:1;">ESCAPE</div>
+      <div style="width:80px;height:4px;background:#5b8dd9;margin:20px auto;border-radius:2px;"></div>
+      <div style="font-size:clamp(13px,1.6vw,17px);color:#c8d8f0;max-width:520px;margin:0 auto;line-height:1.7;">
+        3 módulos · 8 clases · 3 directos privados en vivo contigo<br>
+        <span style="color:#5b8dd9;font-weight:700;">Todo lo que necesitas resuelto antes del 1 de julio</span>
+      </div>
+      <div style="margin-top:24px;display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <div style="background:rgba(91,141,217,0.12);border:1px solid rgba(91,141,217,0.3);border-radius:6px;padding:6px 14px;color:#8ba8d4;font-size:12px;">📚 Acceso de por vida</div>
+        <div style="background:rgba(91,141,217,0.12);border:1px solid rgba(91,141,217,0.3);border-radius:6px;padding:6px 14px;color:#8ba8d4;font-size:12px;">🔒 Grupo Telegram VIP</div>
+        <div style="background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.3);border-radius:6px;padding:6px 14px;color:#eab308;font-size:12px;">🎁 Bonus privacidad · Solo hasta el domingo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: MODULOS -->
+  <div class="slide" style="background:#0d1b3e;align-items:flex-start;padding:26px 36px;">
+    <div style="font-size:11px;color:#5b8dd9;letter-spacing:3px;font-weight:600;text-transform:uppercase;margin-bottom:10px;">Contenido del programa</div>
+    <div style="font-size:clamp(20px,2.8vw,32px);font-weight:900;color:#fff;margin-bottom:16px;">4 módulos · 3 semanas · <span style="color:#5b8dd9;">3 directos privados contigo</span></div>
+    <div style="display:flex;flex-direction:column;gap:9px;width:100%;">
+      <div style="display:flex;gap:12px;background:rgba(91,141,217,0.05);border:1px solid rgba(91,141,217,0.2);border-left:4px solid #5b8dd9;border-radius:8px;padding:11px 14px;">
+        <div style="min-width:56px;color:#5b8dd9;font-weight:800;font-size:11px;text-transform:uppercase;padding-top:1px;">Acc.<br>inmediato</div>
+        <div><div style="color:#fff;font-weight:800;font-size:14px;">Módulo 0 — No retorno</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Regulación MiCA · Travel Rule · CBDC vs Stablecoins · Qué datos guarda tu CEX</div></div>
+      </div>
+      <div style="display:flex;gap:12px;background:rgba(91,141,217,0.05);border:1px solid rgba(91,141,217,0.2);border-left:4px solid #5b8dd9;border-radius:8px;padding:11px 14px;">
+        <div style="min-width:56px;color:#5b8dd9;font-weight:800;font-size:11px;text-transform:uppercase;padding-top:1px;">8 jun</div>
+        <div><div style="color:#fff;font-weight:800;font-size:14px;">Módulo 1 — ¿Estás en la lista?</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">IRPF cripto · Modelo 172 · Modelo 173 · Modelo 721 · <span style="color:#5b8dd9;">Q&A: 9 jun</span></div><div style="color:#4a6fa5;font-size:11px;margin-top:2px;">Sergi · Jose Antonio · Esteban</div></div>
+      </div>
+      <div style="display:flex;gap:12px;background:rgba(139,92,246,0.05);border:1px solid rgba(139,92,246,0.2);border-left:4px solid #8b5cf6;border-radius:8px;padding:11px 14px;">
+        <div style="min-width:56px;color:#8b5cf6;font-weight:800;font-size:11px;text-transform:uppercase;padding-top:1px;">15 jun</div>
+        <div><div style="color:#fff;font-weight:800;font-size:14px;">Módulo 2 — El protocolo</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Estrategia de entrada · Estrategia de salida · Defensa ante inspección · <span style="color:#8b5cf6;">Q&A: 16 jun</span></div><div style="color:#4a6fa5;font-size:11px;margin-top:2px;">Sergi · Jesús Lorente · Carlos Salinas</div></div>
+      </div>
+      <div style="display:flex;gap:12px;background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.2);border-left:4px solid #22c55e;border-radius:8px;padding:11px 14px;">
+        <div style="min-width:56px;color:#22c55e;font-weight:800;font-size:11px;text-transform:uppercase;padding-top:1px;">22 jun</div>
+        <div><div style="color:#fff;font-weight:800;font-size:14px;">Módulo 3 — Salida soberana</div><div style="color:#8ba8d4;font-size:12px;margin-top:2px;">Residencia fiscal · Neobancos · Tarjetas cripto · <span style="color:#22c55e;">Q&A: 23 jun</span></div><div style="color:#4a6fa5;font-size:11px;margin-top:2px;">Sergi · Marc</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: PRECIO -->
+  <div class="slide" style="background:#0d1b3e;">
+    <div style="text-align:center;z-index:1;width:100%;">
+      <div style="font-size:12px;color:#5b8dd9;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;font-weight:600;">Inversión</div>
+      <div style="display:flex;gap:20px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;">
+        <div style="background:linear-gradient(135deg,rgba(91,141,217,0.18),rgba(91,141,217,0.06));border:2px solid #5b8dd9;border-radius:16px;padding:26px 40px;text-align:center;min-width:190px;">
+          <div style="color:#5b8dd9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">Pago único</div>
+          <div style="color:#fff;font-size:clamp(42px,5.5vw,62px);font-weight:900;line-height:1;">397€</div>
+          <div style="color:#8ba8d4;font-size:13px;margin-top:7px;">Acceso inmediato</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:26px 40px;text-align:center;min-width:190px;">
+          <div style="color:#8ba8d4;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">Fraccionado</div>
+          <div style="color:#c8d8f0;font-size:clamp(32px,4vw,48px);font-weight:900;line-height:1;">2×210€</div>
+          <div style="color:#8ba8d4;font-size:13px;margin-top:7px;">420€ total</div>
+        </div>
+      </div>
+      <div style="background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.3);border-radius:12px;padding:12px 28px;display:inline-block;margin-bottom:18px;">
+        <div style="color:#eab308;font-weight:700;font-size:15px;">🎁 Bonus privacidad financiera operativa</div>
+        <div style="color:#c8d8f0;font-size:13px;margin-top:3px;">Solo disponible hasta el <strong>domingo</strong></div>
+      </div>
+      <div style="font-size:14px;color:#8ba8d4;margin-bottom:16px;">Alumni con descuento VIP → escríbeme por privado <span style="color:#5b8dd9;font-weight:700;">@abogado_cripto</span></div>
+      <div style="font-size:clamp(16px,2.2vw,24px);font-weight:800;color:#fff;">🔗 abogadocripto.io/landingtpe</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: CIERRE -->
+  <div class="slide" style="background:linear-gradient(135deg,#0d1b3e 0%,#162040 100%);">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(91,141,217,0.1) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="text-align:center;z-index:1;">
+      <div style="font-size:clamp(28px,4.5vw,52px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:18px;">El enlace está<br>en el chat.</div>
+      <div style="width:80px;height:4px;background:#5b8dd9;margin:0 auto 18px;border-radius:2px;"></div>
+      <div style="font-size:clamp(13px,1.7vw,19px);color:#8ba8d4;margin-bottom:26px;line-height:1.7;">Los bonus de privacidad solo hasta el <span style="color:#eab308;font-weight:700;">domingo</span>.<br>A partir del lunes el precio se mantiene pero los bonus desaparecen.</div>
+      <div style="font-size:clamp(18px,2.5vw,30px);font-weight:900;color:#5b8dd9;margin-bottom:8px;">abogadocripto.io/landingtpe</div>
+      <div style="font-size:14px;color:#4a6fa5;margin-top:16px;">Dudas y descuento alumni → @abogado_cripto</div>
+    </div>
+  </div>
+
+ </div>
 </div>
 
 <div id="controls">
-  <button class="btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Anterior</button>
+  <button class="btn" id="prevBtn" onclick="go(-1)" disabled>← Anterior</button>
   <div class="dots" id="dots"></div>
-  <button class="btn primary" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+  <button class="btn primary" id="nextBtn" onclick="go(1)">Siguiente →</button>
 </div>
 
-<div id="thumbnails" id="thumbs"></div>
-
-<div id="hint">← → para navegar · F para pantalla completa</div>
+<div id="thumbnails"></div>
+<div id="hint">← → navegar · F pantalla completa</div>
 
 <script>
-  const labels = ["Portada","Cuenta atrás","Qué es MiCA","Exchanges","USDT","DAC8 operativo","DAC8 datos","IRPF","IRPF errores","MiCA consecuencias","Protocolo","Casos reales","TPE intro","Módulos","Precio","Cierre"];
-  let current = 0;
-  const slides = document.querySelectorAll('.slide');
-  const total = slides.length;
+const labels=["Portada","CEX · CNMV España","CEX · Pasaporte EU (1)","CEX · Pasaporte EU (2)","Sin licencia MiCA","TPE intro","Módulos","Precio","Cierre"];
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
 
-  function buildDots() {
-    const d = document.getElementById('dots');
-    for(let i=0;i<total;i++){
-      const dot = document.createElement('div');
-      dot.className = 'dot' + (i===0?' active':'');
-      dot.onclick = ()=>goTo(i);
-      d.appendChild(dot);
-    }
+function buildUI(){
+  const d=document.getElementById('dots');
+  const t=document.getElementById('thumbnails');
+  for(let i=0;i<total;i++){
+    const dot=document.createElement('div');
+    dot.className='dot'+(i===0?' active':'');
+    dot.onclick=()=>goTo(i);
+    d.appendChild(dot);
+    const th=document.createElement('div');
+    th.className='thumb';
+    th.innerHTML=`<div class="thumb-box${i===0?' active':''}" id="tb${i}"><span class="thumb-num${i===0?' active':''}" id="tn${i}">${i+1}</span></div><div class="thumb-label${i===0?' active':''}" id="tl${i}">${labels[i]}</div>`;
+    th.onclick=()=>goTo(i);
+    t.appendChild(th);
   }
+}
 
-  function buildThumbs() {
-    const t = document.getElementById('thumbnails');
-    for(let i=0;i<total;i++){
-      const th = document.createElement('div');
-      th.className = 'thumb';
-      th.innerHTML = `<div class="thumb-box${i===0?' active':''}" id="tb${i}"><span class="thumb-num${i===0?' active':''}" id="tn${i}">${i+1}</span></div><div class="thumb-label${i===0?' active':''}" id="tl${i}">${labels[i]}</div>`;
-      th.onclick = ()=>goTo(i);
-      t.appendChild(th);
-    }
+function goTo(n){
+  slides[cur].classList.remove('active');
+  document.querySelectorAll('.dot')[cur].classList.remove('active');
+  ['tb','tn','tl'].forEach(p=>{document.getElementById(p+cur)?.classList.remove('active');});
+  cur=n;
+  slides[cur].classList.add('active');
+  document.querySelectorAll('.dot')[cur].classList.add('active');
+  ['tb','tn','tl'].forEach(p=>{document.getElementById(p+cur)?.classList.add('active');});
+  document.getElementById('counter').textContent=(cur+1)+' / '+total+' · '+labels[cur];
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===total-1;
+  document.getElementById('tb'+cur)?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}
+
+function go(d){goTo(Math.max(0,Math.min(total-1,cur+d)));}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+  if(e.key==='f'||e.key==='F'){
+    if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
   }
+});
 
-  function goTo(n) {
-    slides[current].classList.remove('active');
-    document.querySelectorAll('.dot')[current].classList.remove('active');
-    document.getElementById('tb'+current).classList.remove('active');
-    document.getElementById('tn'+current).classList.remove('active');
-    document.getElementById('tl'+current).classList.remove('active');
-    current = n;
-    slides[current].classList.add('active');
-    document.querySelectorAll('.dot')[current].classList.add('active');
-    document.getElementById('tb'+current).classList.add('active');
-    document.getElementById('tn'+current).classList.add('active');
-    document.getElementById('tl'+current).classList.add('active');
-    document.getElementById('counter').textContent = (current+1)+' / '+total+' · '+labels[current];
-    document.getElementById('prevBtn').disabled = current===0;
-    document.getElementById('nextBtn').disabled = current===total-1;
-    document.getElementById('tb'+current).scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
-  }
-
-  function changeSlide(dir){ goTo(Math.max(0,Math.min(total-1,current+dir))); }
-
-  document.addEventListener('keydown', e => {
-    if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
-    if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
-    if(e.key==='f'||e.key==='F') {
-      if(!document.fullscreenElement) document.documentElement.requestFullscreen();
-      else document.exitFullscreen();
-    }
-  });
-
-  buildDots();
-  buildThumbs();
+buildUI();
 </script>
 </body>
 </html>
